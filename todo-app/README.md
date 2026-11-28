@@ -1,6 +1,14 @@
-# Exercise 1.8: The Project, Step 5
+# Exercise 1.12: The Project, Step 6
 
-Switch to using Ingress instead of `NodePort` to access the project. You can delete the Ingress of the `Log output` application so they don't interfere with this exercise. We'll look more into paths and routing in the next exercise, and at that point, you can configure the project to run with the `Log output` application side by side.
+Since the project looks a bit boring right now, let's add a picture! The goal is to add an hourly image to the project.
+
+Get a random picture from Lorem Picsum like `https://picsum.photos/1200` and display it in the project. Find a way to store the image so it stays the same for 10 minutes.
+
+- After 10 minutes have passed, you might give the old pic still one more time, and for the next request, there should be a new picture
+
+Make sure to cache the image into a persistent volume so that the API isn't needed for new images every time we access the application or the container crashes.
+
+The best way to test what happens when your container shuts down is likely by shutting down the container, so you can add logic for that as well, for testing purposes.
 
 ---
 
@@ -13,23 +21,23 @@ To run this application, execute the following commands in your command-line.
 chmod +x ./_setup.sh
 ./_setup.sh
 
+# Create a directory on the Kubernetes node for the PersistentVolume.
+docker exec k3d-exercise-1-12-server-0 mkdir -p /tmp/kube
+
 # Deploy the application to Kubernetes.
+cd && cd devops-with-kubernetes/todo-app
 kubectl apply -f manifests/
 
-#Expose port 80 of the k3d cluster on host port 8080.
-k3d cluster edit exercise-1-8 --port-add "8080:80"@loadbalancer
+#Expose port 80 of the k3d cluster on host port 3000.
+k3d cluster edit exercise-1-12 --port-add "3000:80"@loadbalancer
 ```
-
----
 
 ### How to test:
 
-To test this application, execute the following commands in your command-line.
+To test this application, open the following URL in your browser:
 
 ```bash
-# 1. Open http://localhost:8080 in your browser.
-# 2. You should see the following output:
-# Server started in port 8080
+http://localhost:3000
 ```
 
 ---

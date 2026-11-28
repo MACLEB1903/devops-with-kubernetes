@@ -1,5 +1,5 @@
 {
-  "name": "todo-app",
+  "name": "api",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
@@ -11,8 +11,5 @@
   },
   "dependencies": {
     "express": "^5.3.0"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6"
   }
 }

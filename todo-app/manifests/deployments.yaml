@@ -10,14 +10,43 @@ spec:
     metadata:
       labels:
         app: todo-app
+
     spec:
+      securityContext:
+        fsGroup: 1000
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      volumes:
+        - name: shared-volume
+          persistentVolumeClaim:
+            claimName: todo-pvc
+
       containers:
-        - name: todo-app
-          image: todo-app:latest
+        - name: image-worker
+          image: image-worker:latest
           imagePullPolicy: IfNotPresent
-          port:
+          workingDir: /files
+          volumeMounts:
+            - name: shared-volume
+              mountPath: /files
+
+        - name: todo-backend
+          image: todo-backend:latest
+          imagePullPolicy: IfNotPresent
+          workingDir: /files
+          volumeMounts:
+            - name: shared-volume
+              mountPath: /files
           env:
             - name: PORT
               value: "8080"
           ports:
             - containerPort: 8080
+
+        - name: todo-frontend
+          image: todo-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000

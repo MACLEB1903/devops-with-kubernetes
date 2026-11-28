@@ -1,4 +1,47 @@
 services:
-  todo-app:
-    image: todo-app
-    build: .
+  volume-init:
+    image: alpine
+    command: chown -R 1001:1001 /files
+    volumes:
+      - shared-volume:/files
+
+  image-worker:
+    image: image-worker
+    container_name: image-worker
+    build:
+      context: ./backend/workers/image-worker
+      dockerfile: Dockerfile
+    working_dir: /files
+    volumes:
+      - shared-volume:/files
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+
+  todo-backend:
+    depends_on:
+      - image-worker
+    image: todo-backend
+    container_name: todo-backend
+    build:
+      context: ./backend/api
+      dockerfile: Dockerfile
+    environment:
+      - PORT=8080
+    volumes:
+      - shared-volume:/files
+    working_dir: /files
+
+  todo-frontend:
+    depends_on:
+      - todo-backend
+    image: todo-frontend
+    container_name: todo-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+
+volumes:
+  shared-volume:
