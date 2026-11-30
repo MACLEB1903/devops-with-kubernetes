@@ -1,6 +1,6 @@
 # Exercise 1.13: The Project, Step 7
 
-It is time to start adding some real functionality to our project! As promised earlier, the project shall have a todo app functionality. So in this exercise
+It is time to start adding some real functionality to our project! As promised earlier, the project shall have a todo app functionality. So in this exercise:
 
 1. add an input field. The input should not take todos that are over 140 characters long.
 
