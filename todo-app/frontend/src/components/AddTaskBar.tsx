@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useTodoStore } from "../store/useTodosStore";
 
-import { fetchImage } from "@/api/fetchImage";
+import { useEffect, useState, useRef } from "react";
+import { useTodoStore } from "../store/useTodosStore";
 
 type Props = {
   onAdd: (title: string) => void;
@@ -10,13 +9,10 @@ type Props = {
 
 export default function AddTaskBar() {
   const { addTodo } = useTodoStore()!;
-  const [image, setImage] = useState<string | null>("");
 
   const [title, setTitle] = useState("");
 
-  useEffect(() => {
-    fetchImage().then((url) => setImage(url ?? null));
-  }, []);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,23 +21,27 @@ export default function AddTaskBar() {
 
     addTodo(title.trim());
     setTitle("");
+    inputRef.current?.focus();
   }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-[min(600px,90%)] mx-auto items-center gap-3 rounded-full bg-[#191a1b] px-5 py-3 text-white shadow-lg mt-4.5"
+      className="flex w-[min(600px,90%)] mx-auto items-center gap-3 rounded-full bg-[#191a1b] px-4 py-3 text-white shadow-lg mt-4.5"
     >
       <input
+        autoFocus={true}
+        ref={inputRef}
+        maxLength={140}
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="What do you want to do right now?"
         aria-label="New task"
         className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-gray-300 pl-1.5 font-satoshi"
       />
-      <span className="text-lg h-7.5">
-        {image && <img src={image} className="h-7.5 w-7.5 rounded-full" />}
-      </span>
+      <button className="text-sm font-satoshi bg-white text-black px-3.5 py-[4px] rounded-full">
+        Add
+      </button>
     </form>
   );
 }

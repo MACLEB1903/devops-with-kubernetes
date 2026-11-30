@@ -1,9 +1,15 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
+import { fetchImage } from "@/api/fetchImage";
 
 export default function GreetingHeader() {
+  const [image, setImage] = useState<string | null>("");
   const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    fetchImage().then((url) => setImage(url ?? null));
+  }, []);
 
   useEffect(() => {
     setNow(new Date());
@@ -34,6 +40,10 @@ export default function GreetingHeader() {
 
   return (
     <div className="flex flex-row gap-2 items-center">
+      <div>
+        {image && <img src={image} className="h-7.5 w-7.5 rounded-full" />}
+      </div>
+
       <div id="greeting-header">
         <h3 className="font-bold text-2xl font-cabinet-grotesk text-white">
           {greeting}!
