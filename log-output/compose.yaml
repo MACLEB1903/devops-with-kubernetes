@@ -1,4 +1,9 @@
 services:
+  volume-init:
+    image: alpine
+    command: chown -R 1001:1001 /files
+    volumes:
+      - shared-volume:/files
   log-generator:
     container_name: log-generator
     image: log-generator
@@ -7,7 +12,7 @@ services:
       dockerfile: Dockerfile
     working_dir: /files
     volumes:
-      - log-output:/files
+      - shared-volume:/files
 
   log-reader:
     depends_on:
@@ -19,11 +24,19 @@ services:
       dockerfile: Dockerfile
     environment:
       - PORT=4000
+      - PINGPONG_URL=http://pingpong:3000/pingpong
     ports:
       - 4000:4000
     working_dir: /files
     volumes:
-      - log-output:/files
+      - shared-volume:/files
+    networks:
+      - shared-network
 
 volumes:
-  log-output:
+  shared-volume:
+
+networks:
+  shared-network:
+    name: shared-network
+    driver: bridge

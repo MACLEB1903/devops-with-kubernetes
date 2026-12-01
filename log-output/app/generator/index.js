@@ -9,4 +9,5 @@ setInterval(() => {
   const log = `${now.toISOString()}: ${uuid}`;
 
   fs.writeFileSync("log.txt", log);
+  console.log(`${now}: Log generated.`);
 }, 5000);

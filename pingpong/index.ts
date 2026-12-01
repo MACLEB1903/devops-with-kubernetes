@@ -1,4 +1,4 @@
-import fs from "node:fs";
+// import fs from "node:fs";
 import express, { type Express, type Request, type Response } from "express";
 
 const PORT = process.env.PORT;
@@ -10,11 +10,11 @@ app.get("/pingpong", (req: Request, res: Response) => {
   pong++;
   const response = `Ping / Pongs: ${pong}`;
 
-  fs.writeFileSync("pong.txt", response);
+  //  fs.writeFileSync("pong.txt", response);
   res.send(response);
 });
 
 app.listen(PORT, () => {
   console.log("Pingpong started.");
-  console.log(`Server is runnig on port: ${PORT}`);
+  console.log(`Server is running on port: ${PORT}`);
 });

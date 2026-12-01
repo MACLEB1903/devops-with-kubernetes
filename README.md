@@ -25,3 +25,9 @@ This directory is a collection of all the projects submitted for the course [Dev
 - [1.11: Persisting Data](https://github.com/MACLEB1903/devops-with-kubernetes/tree/1.11)
 - [1.12: The Project, Step 6](https://github.com/MACLEB1903/devops-with-kubernetes/tree/1.12)
 - [1.13: The Project, Step 7](https://github.com/MACLEB1903/devops-with-kubernetes/tree/1.13)
+
+## Chapter 3: More Building Blocks
+
+### 1. Networking Between Pods
+
+- [2.1: Connecting Pods](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.1)
