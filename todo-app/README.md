@@ -1,12 +1,10 @@
-# Exercise 1.13: The Project, Step 7
+# Exercise 2.2: The Project, Step 8
 
-It is time to start adding some real functionality to our project! As promised earlier, the project shall have a todo app functionality. So in this exercise:
+Let us get back to our Project. In the last exercise of the previous Chapter, we added a random pic and a form for creating todos to the app. The next step is to create a new service that takes care of saving the todo items.
 
-1. add an input field. The input should not take todos that are over 140 characters long.
+This new service, let us call it todo-backend, should have a `GET /todos` endpoint for fetching the list of todos and a `POST /todo`s endpoint for creating a new todo. The todos can be saved in memory, we'll add a database later.
 
-2. add a send button. It does not have to send the todo yet.
-
-3. add a list of the existing todos with some hardcoded todos.
+The role of the service that we made in previous exercises (Todo-app in the figure) is to serve the HTML and possibly JavaScript to the browser. Also, the logic for serving random pictures and caching those remains in that service. The new service then takes care of the todo items.
 
 ---
 
@@ -20,14 +18,14 @@ chmod +x ./_setup.sh
 ./_setup.sh
 
 # Create a directory on the Kubernetes node for the PersistentVolume.
-docker exec k3d-exercise-1-13-server-0 mkdir -p /tmp/kube
+docker exec k3d-exercise-2-2-server-0 mkdir -p /tmp/kube
 
 # Deploy the application to Kubernetes.
 cd && cd devops-with-kubernetes/todo-app
 kubectl apply -f manifests/
 
 #Expose port 80 of the k3d cluster on host port 3000.
-k3d cluster edit exercise-1-13 --port-add "3000:80"@loadbalancer
+k3d cluster edit exercise-2-2 --port-add "3000:80"@loadbalancer
 ```
 
 ### How to test:

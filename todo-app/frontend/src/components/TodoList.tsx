@@ -5,7 +5,8 @@ import { useTodoStore } from "../store/useTodosStore";
 import { Trash } from "lucide-react";
 
 export default function TodoList() {
-  const { todos, toggleTodo, removeTodo } = useTodoStore()!;
+  const { todos, toggleTodo, deleteTodo } = useTodoStore()!;
+
   return (
     <section
       id="todo-list"
@@ -50,7 +51,7 @@ export default function TodoList() {
               {title}
             </span>
 
-            <button onClick={() => removeTodo(id)}>
+            <button onClick={() => deleteTodo(id)}>
               <Trash size={18} color="#777777" />
             </button>
           </li>

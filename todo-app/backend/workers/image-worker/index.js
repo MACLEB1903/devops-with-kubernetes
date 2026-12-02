@@ -18,6 +18,9 @@ const downloadImage = async () => {
 
 downloadImage();
 
-setInterval(() => {
-  downloadImage();
-}, 600000);
+setInterval(
+  () => {
+    downloadImage();
+  },
+  10 * 60 * 1000,
+);

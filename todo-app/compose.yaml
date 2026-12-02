@@ -28,9 +28,8 @@ services:
       dockerfile: Dockerfile
     environment:
       - PORT=8080
-    volumes:
-      - shared-volume:/files
-    working_dir: /files
+    ports:
+      - 8080:8080
 
   todo-frontend:
     depends_on:
@@ -40,6 +39,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    volumes:
+      - shared-volume:/files
+    working_dir: /files
     ports:
       - 3000:3000
 

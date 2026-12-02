@@ -41,7 +41,7 @@ export default function GreetingHeader() {
   return (
     <div className="flex flex-row gap-2 items-center">
       <div>
-        {image && <img src={image} className="h-7.5 w-7.5 rounded-full" />}
+        {image && <img src="/image" className="h-7.5 w-7.5 rounded-full" />}
       </div>
 
       <div id="greeting-header">
