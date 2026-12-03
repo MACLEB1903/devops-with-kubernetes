@@ -4,7 +4,7 @@
 cd && cd devops-with-kubernetes/pingpong
 
 # Delete the Kubernetes cluster created for this exercise.
-k3d cluster delete exercise-2-1
+k3d cluster delete exercise-2-3
 
 # Remove the locally built Docker image.
 docker rmi pingpong:latest

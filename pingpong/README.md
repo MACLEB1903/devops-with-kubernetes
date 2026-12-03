@@ -1,13 +1,6 @@
-# Exercise 2.1: Connecting Pods
+# Exercise 2.3: Keep Them Separated
 
-Connect the Log output application and the Ping pong application with `HTTP`. So, instead of sharing data via files, use an `HTTP GET` endpoint in the Ping pong app to respond with the number of pongs for the Log output app. Remove the volume between the two applications for the time being.
-
-The response of the `HTTP GET` to Log output will stay the same:
-
-```bash
-2026-05-18T12:15:17.705Z: 8523ecb1-c716-4cb6-a044-b9e83bb98e43.
-Ping / Pongs: 3
-```
+Create a namespace called `exercises` for the applications in the exercises. Move the `"Log output"` and `"Ping-pong"` to that namespace and use that in the future for all of the exercises, except the project that shall have a separate namespace. You can follow the course material using the default namespace.
 
 ---
 
@@ -27,7 +20,7 @@ chmod +x ./_setup.sh
 ./_setup.sh
 
 # Create a directory on the Kubernetes node for the PersistentVolume.
-docker exec k3d-exercise-2-1-server-0 mkdir -p /tmp/kube
+docker exec k3d-exercise-2-3-server-0 mkdir -p /tmp/kube
 
 # Deploy the log-output to Kubernetes.
 cd && cd devops-with-kubernetes/log-output
@@ -38,10 +31,10 @@ cd && cd devops-with-kubernetes/pingpong
 kubectl apply -f manifests/
 
 #Expose port 80 of the k3d cluster on host port 4000.
-k3d cluster edit exercise-2-1 --port-add "4000:80"@loadbalancer
+k3d cluster edit exercise-2-3 --port-add "4000:80"@loadbalancer
 
 #Expose port 80 of the k3d cluster on host port 3000.
-k3d cluster edit exercise-2-1 --port-add "3000:80"@loadbalancer
+k3d cluster edit exercise-2-3 --port-add "3000:80"@loadbalancer
 ```
 
 ### How to test:

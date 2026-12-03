@@ -4,7 +4,7 @@
 cd && cd devops-with-kubernetes/log-output
 
 # Create a cluster to isolate the exercise.
-k3d cluster create exercise-2-1
+k3d cluster create exercise-2-3
 k3d cluster list
 
 # Build the Docker images.
@@ -13,5 +13,5 @@ docker images | grep log-generator
 docker images | grep log-reader
 
 # Import the Docker images into the cluster.
-k3d image import log-generator -c exercise-2-1
-k3d image import log-reader -c exercise-2-1
+k3d image import log-generator -c exercise-2-3
+k3d image import log-reader -c exercise-2-3

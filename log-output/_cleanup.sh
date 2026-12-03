@@ -4,7 +4,7 @@
 cd && cd devops-with-kubernetes/log-output
 
 # Delete the Kubernetes cluster created for this exercise.
-k3d cluster delete exercise-2-1
+k3d cluster delete exercise-2-3
 
 # Remove the locally built Docker images.
 docker rmi log-generator:latest
