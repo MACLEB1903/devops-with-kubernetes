@@ -66,10 +66,10 @@ To test this application, execute the following commands in your command-line.
 # 2. Open http://localhost:4000/ in your browser, or
 #    You should see output similar to the following:
 #
-#   file content: this text is from file
-#   env variable: MESSAGE=hello world
-#   2026-05-18T12:15:17.705Z: 8523ecb1-c716-4cb6-a044-b9e83bb98e43.
-#   Ping / Pongs: 3
+#   file content: This file is from a configmap.
+#   env variable: MESSAGE=This message is from configmap.
+#   2026-12-03T22:04:38.626Z: dbe4bf36-08b6-424f-92d1-11597cc9962d
+#   Ping / Pongs: 6
 ```
 
 ---
