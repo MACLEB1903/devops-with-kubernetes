@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: log-output-config
+  namespace: exercises
+data:
+  PORT: "4000"
+  PINGPONG_URL: "http://pingpong-svc:80/pingpong"
+
+  index.txt: |
+    This file is from a configmap.
+  MESSAGE: This message is from configmap.

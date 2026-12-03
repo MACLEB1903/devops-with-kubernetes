@@ -2,6 +2,8 @@ import fs from "node:fs";
 import express from "express";
 
 const PORT = process.env.PORT;
+const MESSAGE = process.env.MESSAGE;
+
 const PINGPONG_URL = process.env.PINGPONG_URL;
 
 const app = express();
@@ -18,12 +20,17 @@ const fetchURL = async (URL) => {
 
 app.get("/", async (req, res) => {
   try {
+    const file = await readFile("index.txt");
     const log = await readFile("log.txt");
     // const pong = await readFile("pong.txt");
 
     const pong = await fetchURL(PINGPONG_URL);
 
-    res.type("text/plain").send(`${log}\n${pong}`);
+    res
+      .type("text/plain")
+      .send(
+        `file content: ${file.trim()}\nenv variable: MESSAGE=${MESSAGE}\n${log.trim()}\n${pong}`,
+      );
   } catch (error) {
     console.error(error);
   }

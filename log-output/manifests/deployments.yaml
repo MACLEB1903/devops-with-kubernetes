@@ -19,6 +19,10 @@ spec:
           persistentVolumeClaim:
             claimName: log-output-pingpong-pvc
 
+        - name: config-volume
+          configMap:
+            name: log-output-config
+
       containers:
         - name: log-generator
           image: log-generator:latest
@@ -35,10 +39,29 @@ spec:
           volumeMounts:
             - name: shared-volume
               mountPath: /files
+
+            - name: config-volume
+              mountPath: /files/index.txt
+              subPath: index.txt
+              readOnly: true
+
           ports:
             - containerPort: 4000
           env:
             - name: PORT
-              value: "4000"
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-config
+                  key: PORT
+
             - name: PINGPONG_URL
-              value: http://pingpong-svc:80/pingpong
+              valueFrom:
+                configMapKeyRef:
+                  key: PINGPONG_URL
+                  name: log-output-config
+
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  key: MESSAGE
+                  name: log-output-config
