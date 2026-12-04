@@ -1,6 +1,6 @@
-# Exercise 2.4: The Project, Step 9
+# Exercise 2.6: The Project, Step 10
 
-Create a namespace called `project` for the project and move everything related to the project to that namespace. Use the new namespace in the future for all the project related exercises.
+Make sure that your project has no hard coded ports, URLs, or other configurations in the source code. Pass all the configurations to pods as env variables that are defined either in a config map or in deployments.
 
 ---
 
@@ -14,15 +14,16 @@ chmod +x ./_setup.sh
 ./_setup.sh
 
 # Create a directory on the Kubernetes node for the PersistentVolume.
-docker exec k3d-exercise-2-4-server-0 mkdir -p /tmp/kube
+docker exec k3d-exercise-2-6-server-0 mkdir -p /tmp/kube
 
 # Deploy the application to Kubernetes.
-cd && cd devops-with-kubernetes/todo-app~]
+cd && cd devops-with-kubernetes/todo-app
 kubectl apply -f manifests/namespace.yaml
+kubectl apply -f manifests/configmap.yaml
 kubectl apply -f manifests/
 
 #Expose port 80 of the k3d cluster on host port 3000.
-k3d cluster edit exercise-2-4 --port-add "3000:80"@loadbalancer
+k3d cluster edit exercise-2-6 --port-add "3000:80"@loadbalancer
 ```
 
 ### How to test:

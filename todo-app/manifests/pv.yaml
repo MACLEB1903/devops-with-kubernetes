@@ -19,4 +19,4 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3d-exercise-2-4-server-0
+                - k3d-exercise-2-6-server-0
