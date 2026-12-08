@@ -33,7 +33,7 @@ This directory is a collection of all the projects submitted for the course [Dev
 - [2.1: Connecting Pods](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.1)
 - [2.2: The Project, Step 8](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.2)
 
-### 2. Organizing A Cluster
+### 2. Organizing a Cluster
 
 - [2.3: Keep Them Separated](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.3)
 - [2.4: The Project, Step 9](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.4)
