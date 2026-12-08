@@ -1,19 +1,16 @@
-# Exercise 2.5: Documentation and ConfigMaps
+# Exercise 2.7: Stateful Applications
 
-Use the official Kubernetes documentation for this exercise. The following:
+Run a `Postgres` database as a `stateful set` (with one replica) and save the `Ping-pong` application counter into the database.
 
-- https://kubernetes.io/docs/concepts/configuration/configmap/
-- https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
-
-should contain everything you need.
-
-Create a `ConfigMap` for the `Log output` application. The `ConfigMap` should define one file `information.txt` and one env variable `MESSAGE`. The app should map the file as a volume, set the environment variable and print the content of those in addition to the usual output:
+Hint: it might be a good idea to ensure that the database is operational and available for connections before you try connecting it from the `Ping-pong` app. For that purpose, you might just start a stand-alone pod that runs a Postgres image:
 
 ```bash
-file content: this text is from file
-env variable: MESSAGE=hello world
-2026-05-18T12:15:17.705Z: 8523ecb1-c716-4cb6-a044-b9e83bb98e43.
-Ping / Pongs: 3
+ kubectl run -it --rm --restart=Never --image postgres psql-for-debugging sh
+  $ psql postgres://yourpostgresurlhere
+  psql (16.2 (Debian 16.2-1.pgdg120+2))
+  Type "help" for help.
+  postgres=# \d
+  Did not find any relations.
 ```
 
 ---
@@ -23,34 +20,22 @@ Ping / Pongs: 3
 To run this application, execute the following commands in your command-line.
 
 ```bash
-# Run the setup script for log-output.
-cd && cd devops-with-kubernetes/log-output
-chmod +x ./_setup.sh
-./_setup.sh
-
 # Run the setup script for pingpong.
 cd && cd devops-with-kubernetes/pingpong
 chmod +x ./_setup.sh
 ./_setup.sh
 
-# Create a directory on the Kubernetes node for the PersistentVolume.
-docker exec k3d-exercise-2-5-server-0 mkdir -p /tmp/kube
-
 # Deploy the log-output to Kubernetes.
-cd && cd devops-with-kubernetes/log-output
+cd && cd devops-with-kubernetes/pingpong
 kubectl apply -f manifests/namespace.yaml
 kubectl apply -f manifests/configmap.yaml
+kubectl apply -f manifests/secret.yaml
+kubectl apply -f manifests/statefulset.yaml
 kubectl apply -f manifests/
-
-# Deploy the pingpong to Kubernetes.
-cd && cd devops-with-kubernetes/pingpong
-kubectl apply -f manifests/
-
-#Expose port 80 of the k3d cluster on host port 4000.
-k3d cluster edit exercise-2-5 --port-add "4000:80"@loadbalancer
 
 #Expose port 80 of the k3d cluster on host port 3000.
-k3d cluster edit exercise-2-5 --port-add "3000:80"@loadbalancer
+k3d cluster edit exercise-2-7 --port-add "3000:80"@loadbalancer
+
 ```
 
 ### How to test:
@@ -62,14 +47,6 @@ To test this application, execute the following commands in your command-line.
 #    You should see output similar to the following:
 #
 #   Ping / Pongs: 3
-#
-# 2. Open http://localhost:4000/ in your browser, or
-#    You should see output similar to the following:
-#
-#   file content: This file is from a configmap.
-#   env variable: MESSAGE=This message is from configmap.
-#   2026-12-03T22:04:38.626Z: dbe4bf36-08b6-424f-92d1-11597cc9962d
-#   Ping / Pongs: 6
 ```
 
 ---
@@ -79,10 +56,6 @@ To test this application, execute the following commands in your command-line.
 After completing the exercise, follow the instructions below to clean up the resources used.
 
 ```bash
-cd && cd devops-with-kubernetes/log-output
-chmod +x ./_cleanup.sh
-./_cleanup.sh
-
 cd && cd devops-with-kubernetes/pingpong
 chmod +x ./_cleanup.sh
 ./_cleanup.sh

@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: pingpong-svc
   namespace: exercises
+  labels:
+    app: pingpong-app
 spec:
   selector:
     app: pingpong
@@ -10,3 +12,19 @@ spec:
     - port: 80
       targetPort: 3000
       protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-svc
+  namespace: exercises
+  labels:
+    app: postgres
+spec:
+  ports:
+    - port: 5432
+      name: postgres
+  clusterIP: None
+  selector:
+    app: postgres
