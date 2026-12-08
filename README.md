@@ -42,4 +42,7 @@ This directory is a collection of all the projects submitted for the course [Dev
 
 - [2.5: Documentation and ConfigMaps](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.5)
 - [2.6: The Project, Step 10](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.6)
+
+### 4. StatefulSets and Jobs
+
 - [2.7: Stateful Applications](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.7)
