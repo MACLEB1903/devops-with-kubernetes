@@ -1,0 +1,55 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: image-worker-cronjob
+  namespace: project
+spec:
+  schedule: "*/10 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          securityContext:
+            fsGroup: 1000
+          dnsConfig:
+            options:
+              - name: ndots
+                value: "1"
+          volumes:
+            - name: shared-volume
+              persistentVolumeClaim:
+                claimName: todo-pvc
+
+          containers:
+            - name: image-worker
+              image: image-worker:latest
+              imagePullPolicy: IfNotPresent
+              workingDir: /files
+              volumeMounts:
+                - name: shared-volume
+                  mountPath: /files
+          restartPolicy: OnFailure
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wikipedia-worker-cronjob
+  namespace: project
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: wikipedia-worker
+              image: wikipedia-worker:latest
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: BACKEND_URL
+                  valueFrom:
+                    configMapKeyRef:
+                      key: BACKEND_URL
+                      name: todo-backend-config
+          restartPolicy: OnFailure

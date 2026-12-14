@@ -1,8 +1,10 @@
-# Exercise 2.8 The Project, Step 11
+# Exercise 2.9 The Project, Step 12
 
-Create a database and save the todos there. Again, the database should be defined as a stateful set with one replica.
+Create a CronJob that generates a new todo every hour to remind you to do 'Read <URL>', here <URL> is a Wikipedia article that was decided by the job randomly. It does not have to be a hyperlink, the user can copy-paste the URL from the todo.
 
-Use Secrets and/or ConfigMaps to have the backend access the database.
+[https://en.wikipedia.org/wiki/Special:Random](https://en.wikipedia.org/wiki/Special:Random) responds with a redirect to a random Wikipedia page so you can ask it to provide a random article for you to read.
+
+TIP: Check location header.
 
 ---
 
@@ -16,7 +18,7 @@ chmod +x ./_setup.sh
 ./_setup.sh
 
 # Create a directory on the Kubernetes node for the PersistentVolume.
-docker exec k3d-exercise-2-8-server-0 mkdir -p /tmp/kube
+docker exec k3d-exercise-2-9-server-0 mkdir -p /tmp/kube
 
 # Deploy the application to Kubernetes.
 cd && cd devops-with-kubernetes/todo-app
@@ -26,7 +28,7 @@ kubectl apply -f manifests/secret.yaml
 kubectl apply -f manifests/
 
 #Expose port 80 of the k3d cluster on host port 3000.
-k3d cluster edit exercise-2-8 --port-add "3000:80"@loadbalancer
+k3d cluster edit exercise-2-9 --port-add "3000:80"@loadbalancer
 ```
 
 ### How to test:

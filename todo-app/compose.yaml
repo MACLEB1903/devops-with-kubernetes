@@ -18,6 +18,13 @@ services:
       volume-init:
         condition: service_completed_successfully
 
+  wikipedia-worker:
+    image: wikipedia-worker
+    container_name: wikipedia-worker
+    build:
+      context: ./backend/workers/wikipedia-worker
+      dockerfile: Dockerfile
+
   todo-backend:
     depends_on:
       - image-worker

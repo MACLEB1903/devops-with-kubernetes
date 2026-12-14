@@ -47,3 +47,4 @@ This directory is a collection of all the projects submitted for the course [Dev
 
 - [2.7: Stateful Applications](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.7)
 - [2.8: The Project, Step 11](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.8)
+- [2.9: The Project, Step 12](https://github.com/MACLEB1903/devops-with-kubernetes/tree/2.9)

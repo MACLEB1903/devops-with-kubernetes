@@ -4,7 +4,8 @@
 cd && cd devops-with-kubernetes/todo-app
 
 # Delete the Kubernetes cluster created for this exercise.
-k3d cluster delete exercise-2-8
+k3d cluster delete exercise-2-9
+
 
 # Remove the locally built Docker image.
 docker rmi image-worker:latest

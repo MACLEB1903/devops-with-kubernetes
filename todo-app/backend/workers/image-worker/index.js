@@ -2,9 +2,8 @@ import fs from "node:fs/promises";
 
 const URL = "https://picsum.photos/1200";
 
-console.log("Image Worker started.");
-
-const downloadImage = async () => {
+(async () => {
+  console.log("Image Worker started.");
   try {
     const response = await fetch(URL);
 
@@ -14,13 +13,4 @@ const downloadImage = async () => {
     console.error(error);
     console.error("Failed to download image.");
   }
-};
-
-downloadImage();
-
-setInterval(
-  () => {
-    downloadImage();
-  },
-  10 * 60 * 1000,
-);
+})();
