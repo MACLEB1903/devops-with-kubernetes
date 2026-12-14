@@ -214,6 +214,6 @@ docker-compose.local.*
 docker-compose.override.*
 docker-compose.test.*
 next.config.local.*
-redis.local.*
+postgres.local.*
 vite.config.local.*
 webpack.config.local.*

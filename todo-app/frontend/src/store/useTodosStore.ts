@@ -1,8 +1,5 @@
 import { create } from "zustand";
-import { getTodos } from "@/api/todoApi";
-import { addTodo } from "@/api/todoApi";
-import { toggleTodo } from "@/api/todoApi";
-import { deleteTodo } from "@/api/todoApi";
+import { getTodos, addTodo, toggleTodo, deleteTodo } from "@/api/todoApi";
 
 interface Todo {
   id: string;
@@ -12,18 +9,21 @@ interface Todo {
 
 interface TodoState {
   todos: Todo[];
-  getTodos: () => void;
-  addTodo: (title: string) => void;
-  toggleTodo: (id: string) => void;
-  deleteTodo: (id: string) => void;
+  getTodos: () => Promise<void>;
+  addTodo: (title: string) => Promise<void>;
+  toggleTodo: (id: string) => Promise<void>;
+  deleteTodo: (id: string) => Promise<void>;
 }
 
 export const useTodoStore = create<TodoState>()((set) => ({
   todos: [],
+
   getTodos: async () => {
     try {
       const data = await getTodos();
-      set({ todos: data });
+      if (Array.isArray(data)) {
+        set({ todos: data });
+      }
     } catch (error) {
       console.error(error);
     }
@@ -31,8 +31,10 @@ export const useTodoStore = create<TodoState>()((set) => ({
 
   addTodo: async (title) => {
     try {
-      const data = await addTodo(title);
-      set({ todos: data });
+      const newTodo = await addTodo(title);
+      set((state) => ({
+        todos: [...state.todos, newTodo],
+      }));
     } catch (error) {
       console.error(error);
     }
@@ -40,8 +42,10 @@ export const useTodoStore = create<TodoState>()((set) => ({
 
   toggleTodo: async (id) => {
     try {
-      const data = await toggleTodo(id);
-      set({ todos: data });
+      const updatedTodo = await toggleTodo(id);
+      set((state) => ({
+        todos: state.todos.map((todo) => (todo.id === id ? updatedTodo : todo)),
+      }));
     } catch (error) {
       console.error(error);
     }
@@ -49,8 +53,10 @@ export const useTodoStore = create<TodoState>()((set) => ({
 
   deleteTodo: async (id) => {
     try {
-      const data = await deleteTodo(id);
-      set({ todos: data });
+      await deleteTodo(id);
+      set((state) => ({
+        todos: state.todos.filter((todo) => todo.id !== id),
+      }));
     } catch (error) {
       console.error(error);
     }

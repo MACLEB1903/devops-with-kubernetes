@@ -1,56 +1,103 @@
 import express from "express";
-import crypto from "node:crypto";
+import { Pool } from "pg";
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8080;
 const app = express();
 
-let todos = [];
+const pool = new Pool({
+  database: process.env.POSTGRES_DB,
+  host: process.env.POSTGRES_HOST,
+  port: Number(process.env.POSTGRES_PORT),
+  user: process.env.POSTGRES_USER,
+  password: process.env.POSTGRES_PASSWORD,
+});
 
 app.use(express.json());
 
-app.get("/todos", (req, res) => {
-  res.send(todos);
+app.get("/todos", async (req, res) => {
+  try {
+    const todos = await pool.query("SELECT * FROM todos ORDER BY id ASC");
+    res.json(todos.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to fetch todos" });
+  }
 });
 
-app.post("/todos", (req, res) => {
+app.post("/todos", async (req, res) => {
   const { title } = req.body;
 
   if (!title) {
-    return res.status(400).json("Title is required.");
+    return res.status(400).json({ error: "Title is required." });
   }
 
-  const newTodo = {
-    id: crypto.randomUUID(),
-    title,
-    completed: false,
-  };
+  try {
+    const todos = await pool.query(
+      "INSERT INTO todos (title) VALUES ($1) RETURNING *",
+      [title],
+    );
 
-  todos.push(newTodo);
-  res.send(todos);
-});
-
-app.put("/todos/:id", (req, res) => {
-  const todo = todos.find((todo) => String(todo.id) === String(req.params.id));
-
-  if (!todo) {
-    return res.status(404).json("Todo not found.");
+    res.status(201).json(todos.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to create todo" });
   }
-
-  todo.completed = !todo.completed;
-  res.json(todos);
 });
 
-app.delete("/todos/:id", (req, res) => {
-  const todo = todos.find((todo) => String(todo.id) === String(req.params.id));
-  if (!todo) {
-    return res.status(404).json("Todo not found.");
+app.put("/todos/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const todos = await pool.query(
+      `UPDATE todos
+       SET completed = NOT completed
+       WHERE id = $1
+       RETURNING *`,
+      [id],
+    );
+
+    if (todos.rows.length === 0) {
+      return res.status(404).json({ error: "Todo not found." });
+    }
+
+    res.json(todos.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to update todo" });
   }
-
-  todos = todos.filter(({ id }) => id !== req.params.id);
-  res.json(todos);
 });
 
-app.listen(PORT, () => {
-  console.log("Todo API started.");
-  console.log(`Server is runnig on port: ${PORT}`);
+app.delete("/todos/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const todos = await pool.query(
+      "DELETE FROM todos WHERE id = $1 RETURNING *",
+      [id],
+    );
+
+    if (todos.rows.length === 0) {
+      return res.status(404).json({ error: "Todo not found." });
+    }
+
+    res.json(todos.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to delete todo" });
+  }
 });
+
+async function startServer() {
+  try {
+    await pool.query("SELECT 1");
+
+    app.listen(PORT, () => {
+      console.log(`Todo API running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to connect to PostgreSQL:", error);
+    process.exit(1);
+  }
+}
+
+startServer();

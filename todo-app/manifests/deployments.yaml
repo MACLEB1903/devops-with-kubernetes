@@ -43,7 +43,37 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   key: BACKEND_PORT
-                  name: todo-config
+                  name: todo-backend-config
+
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  key: POSTGRES_DB
+                  name: todo-db-config
+
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  key: POSTGRES_USER
+                  name: todo-db-config
+
+            - name: POSTGRES_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: POSTGRES_PORT
+                  name: todo-db-config
+
+            - name: POSTGRES_HOST
+              valueFrom:
+                configMapKeyRef:
+                  key: POSTGRES_HOST
+                  name: todo-db-config
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: POSTGRES_PASSWORD
+                  name: todo-db-secret
 
         - name: todo-frontend
           image: todo-frontend:latest
@@ -59,10 +89,10 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   key: BACKEND_URL
-                  name: todo-config
+                  name: todo-backend-config
 
             - name: FRONTEND_PORT
               valueFrom:
                 configMapKeyRef:
                   key: FRONTEND_PORT
-                  name: todo-config
+                  name: todo-frontend-config
